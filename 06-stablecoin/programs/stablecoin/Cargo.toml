@@ -29,6 +29,8 @@ base64ct = ">=1.0.0, <1.8.0"
 
 
 [dev-dependencies]
+# Builds OpenSSL from source for test deps (no system OpenSSL on this Mac).
+openssl = { version = "0.10", features = ["vendored"] }
 litesvm = "0.8"
 anchor-litesvm = "0.3.0"
 litesvm-utils = "0.3.0"
