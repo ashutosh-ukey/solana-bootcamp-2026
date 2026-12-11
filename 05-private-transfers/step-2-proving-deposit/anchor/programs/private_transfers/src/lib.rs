@@ -33,6 +33,7 @@ pub mod private_transfers {
         Ok(())
     }
 
+    // User provides new commitment and new Merkle root.
     pub fn deposit(
         ctx: Context<Deposit>,
         commitment: [u8; 32],
@@ -77,6 +78,7 @@ pub mod private_transfers {
         Ok(())
     }
 
+    // Verify root is something we've seen before
     pub fn withdraw(
         ctx: Context<Withdraw>,
         root: [u8; 32],

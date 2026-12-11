@@ -7,20 +7,26 @@
  */
 
 import {
+  assertIsInstructionWithAccounts,
   containsBytes,
   fixEncoderSize,
   getBytesEncoder,
   type Address,
+  type Instruction,
+  type InstructionWithData,
   type ReadonlyUint8Array,
 } from "@solana/kit";
 import {
+  parseDepositInstruction,
+  parseInitializeInstruction,
+  parseWithdrawInstruction,
   type ParsedDepositInstruction,
   type ParsedInitializeInstruction,
   type ParsedWithdrawInstruction,
 } from "../instructions";
 
 export const PRIVATE_TRANSFERS_PROGRAM_ADDRESS =
-  "9T8s1qzKomXR17WgUo9mRwdNwWoQx4xjNtcMqr5pxk2M" as Address<"9T8s1qzKomXR17WgUo9mRwdNwWoQx4xjNtcMqr5pxk2M">;
+  "7CCH9SYzdgA5v4U1TkeD9YczRzuL1jy4zq8KCwahRfcA" as Address<"7CCH9SYzdgA5v4U1TkeD9YczRzuL1jy4zq8KCwahRfcA">;
 
 export enum PrivateTransfersAccount {
   NullifierSet,
@@ -107,7 +113,7 @@ export function identifyPrivateTransfersInstruction(
 }
 
 export type ParsedPrivateTransfersInstruction<
-  TProgram extends string = "9T8s1qzKomXR17WgUo9mRwdNwWoQx4xjNtcMqr5pxk2M",
+  TProgram extends string = "7CCH9SYzdgA5v4U1TkeD9YczRzuL1jy4zq8KCwahRfcA",
 > =
   | ({
       instructionType: PrivateTransfersInstruction.Deposit;
@@ -118,3 +124,36 @@ export type ParsedPrivateTransfersInstruction<
   | ({
       instructionType: PrivateTransfersInstruction.Withdraw;
     } & ParsedWithdrawInstruction<TProgram>);
+
+export function parsePrivateTransfersInstruction<TProgram extends string>(
+  instruction: Instruction<TProgram> & InstructionWithData<ReadonlyUint8Array>,
+): ParsedPrivateTransfersInstruction<TProgram> {
+  const instructionType = identifyPrivateTransfersInstruction(instruction);
+  switch (instructionType) {
+    case PrivateTransfersInstruction.Deposit: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: PrivateTransfersInstruction.Deposit,
+        ...parseDepositInstruction(instruction),
+      };
+    }
+    case PrivateTransfersInstruction.Initialize: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: PrivateTransfersInstruction.Initialize,
+        ...parseInitializeInstruction(instruction),
+      };
+    }
+    case PrivateTransfersInstruction.Withdraw: {
+      assertIsInstructionWithAccounts(instruction);
+      return {
+        instructionType: PrivateTransfersInstruction.Withdraw,
+        ...parseWithdrawInstruction(instruction),
+      };
+    }
+    default:
+      throw new Error(
+        `Unrecognized instruction type: ${instructionType as string}`,
+      );
+  }
+}

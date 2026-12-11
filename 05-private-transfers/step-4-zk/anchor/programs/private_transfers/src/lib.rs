@@ -3,9 +3,9 @@ use anchor_lang::solana_program::instruction::Instruction;
 use anchor_lang::solana_program::program::invoke;
 use anchor_lang::system_program;
 
-declare_id!("Fenf6dTx3REwt6U1QBNzXC1UMva7BukRcN17n3hhShYY");
+declare_id!("7CCH9SYzdgA5v4U1TkeD9YczRzuL1jy4zq8KCwahRfcA");
 
-pub const SUNSPOT_VERIFIER_ID: Pubkey = pubkey!("DCybqMyoiEjRoBsLEXyLcfxJ88sDCEYVCZ7nsKFYy6EZ");
+pub const SUNSPOT_VERIFIER_ID: Pubkey = pubkey!("7CkqAvQtwew4DnMdxTNPuHLUsBnT4h6LMnZQBLoKLtA3");
 pub const TREE_DEPTH: usize = 10;
 pub const MAX_LEAVES: u64 = 1 << TREE_DEPTH;
 pub const MIN_DEPOSIT_AMOUNT: u64 = 1_000_000;
@@ -124,6 +124,8 @@ pub mod private_transfers {
         let public_inputs = encode_public_inputs(&root, &nullifier_hash, &recipient, amount);
         let instruction_data = [proof.as_slice(), public_inputs.as_slice()].concat();
 
+        // Use invoke when the target program is not an Anchor program. If this runs without error, the
+        //  nullifier proof is valid.
         invoke(
             &Instruction {
                 program_id: ctx.accounts.verifier_program.key(),

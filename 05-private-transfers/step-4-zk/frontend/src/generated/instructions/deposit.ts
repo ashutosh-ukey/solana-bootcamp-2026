@@ -10,10 +10,8 @@ import {
   combineCodec,
   fixDecoderSize,
   fixEncoderSize,
-  getAddressEncoder,
   getBytesDecoder,
   getBytesEncoder,
-  getProgramDerivedAddress,
   getStructDecoder,
   getStructEncoder,
   getU64Decoder,
@@ -34,6 +32,7 @@ import {
   type WritableAccount,
   type WritableSignerAccount,
 } from "@solana/kit";
+import { findPoolPda, findPoolVaultPda } from "../pdas";
 import { PRIVATE_TRANSFERS_PROGRAM_ADDRESS } from "../programs";
 import {
   expectAddress,
@@ -181,18 +180,11 @@ export async function getDepositInstructionAsync<
 
   // Resolve default values.
   if (!accounts.pool.value) {
-    accounts.pool.value = await getProgramDerivedAddress({
-      programAddress,
-      seeds: [getBytesEncoder().encode(new Uint8Array([112, 111, 111, 108]))],
-    });
+    accounts.pool.value = await findPoolPda();
   }
   if (!accounts.poolVault.value) {
-    accounts.poolVault.value = await getProgramDerivedAddress({
-      programAddress,
-      seeds: [
-        getBytesEncoder().encode(new Uint8Array([118, 97, 117, 108, 116])),
-        getAddressEncoder().encode(expectAddress(accounts.pool.value)),
-      ],
+    accounts.poolVault.value = await findPoolVaultPda({
+      pool: expectAddress(accounts.pool.value),
     });
   }
   if (!accounts.systemProgram.value) {

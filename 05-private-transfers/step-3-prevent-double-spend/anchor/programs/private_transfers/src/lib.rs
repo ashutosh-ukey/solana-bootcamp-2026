@@ -107,6 +107,7 @@ pub mod private_transfers {
         );
 
         // Step 5: Verify ZK proof via CPI
+        // Marking it used before doing the transfer to prevent rentrancy attack
         nullifier_set.mark_nullifier_used(nullifier_hash)?;
 
         let pool_key = ctx.accounts.pool.key();

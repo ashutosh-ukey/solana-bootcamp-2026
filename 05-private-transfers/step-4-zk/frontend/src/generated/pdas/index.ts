@@ -6,5 +6,6 @@
  * @see https://github.com/codama-idl/codama
  */
 
-export * from "./depositEvent";
-export * from "./withdrawEvent";
+export * from "./nullifierSet";
+export * from "./pool";
+export * from "./poolVault";

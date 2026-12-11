@@ -7,16 +7,13 @@ skip-lint = false
 
 [programs.devnet]
 mock_verifier = "E5PrYyzzcUptVMNkKV3fRw1bVn1Ma4zCrH4tyktnrbF5"
-private_transfers = "Fenf6dTx3REwt6U1QBNzXC1UMva7BukRcN17n3hhShYY"
-sunspot_verifier = "DCybqMyoiEjRoBsLEXyLcfxJ88sDCEYVCZ7nsKFYy6EZ"
+private_transfers = "7CCH9SYzdgA5v4U1TkeD9YczRzuL1jy4zq8KCwahRfcA"
+sunspot_verifier = "7CkqAvQtwew4DnMdxTNPuHLUsBnT4h6LMnZQBLoKLtA3"
 
 [programs.localnet]
 mock_verifier = "4T8nxeiE9c4x55cPhXbqr1rzwXvggLTZkUfDGoSb9yrJ"
 private_transfers = "Fg6PaFpoGXkYsidMpWTK6W2BeZ7FEfcYkg476zPFsLnS"
 sunspot_verifier = "Amugr8yL9EQVAgGwqds9gCmjzs8fh6H3wjJ3eB4pBhXV"
-
-[registry]
-url = "https://api.apr.dev"
 
 [provider]
 cluster = "devnet"
