@@ -16,6 +16,7 @@ fn test_escrow_make_and_take() {
     // ============================================================================
     let program_id = anchor_escrow::ID;
 
+    // Using raw bytes of your defined program in Lite SVM.
     let mut ctx = AnchorLiteSVM::build_with_program(
         program_id,
         include_bytes!("../target/deploy/anchor_escrow.so"),

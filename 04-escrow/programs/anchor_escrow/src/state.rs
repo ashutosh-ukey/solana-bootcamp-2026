@@ -1,3 +1,4 @@
+// This file is typically where you define all of your program's state./ accounts
 use anchor_lang::prelude::*;
  
 #[derive(InitSpace)]

@@ -2,6 +2,7 @@ use crate::errors::EscrowError;
 use crate::state::Escrow;
 use anchor_lang::prelude::*;
 
+// This is the first action for setting up an escrow.
 use anchor_spl::{
     associated_token::AssociatedToken,
     token_interface::{transfer_checked, Mint, TokenAccount, TokenInterface, TransferChecked},
@@ -36,11 +37,17 @@ pub struct Make<'info> {
 
     )]
     pub maker_ata_a: InterfaceAccount<'info, TokenAccount>,
+
+    // This account temporarily holds the tokens in escrow.
     #[account(
         init,
         payer=maker,
         associated_token::mint = mint_a,
+
+        // Key line that makes the account trustless. Basically, only the escrow will be able to
+        //  control the funds within this account.
         associated_token::authority=escrow,
+
         associated_token::token_program=token_program,
     )]
     pub vault: InterfaceAccount<'info, TokenAccount>,
@@ -63,6 +70,8 @@ impl<'info> Make<'info> {
         Ok(())
     }
     fn deposit_tokens(&mut self, amount: u64) -> Result<()> {
+
+        // Example of a CPI. Here, we're doing a transfer from the token program / account
         transfer_checked(
             CpiContext::new(
                 self.token_program.key(),

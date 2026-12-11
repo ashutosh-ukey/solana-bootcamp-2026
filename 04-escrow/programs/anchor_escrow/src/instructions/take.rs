@@ -87,6 +87,9 @@ impl<'info> Take<'info> {
             &self.escrow.seed.to_le_bytes()[..],
             &[self.escrow.bump],
         ]];
+
+        // new_with_signer means you are going to have to sign with 
+        //  signer seeds????
         transfer_checked(
             CpiContext::new_with_signer(
                 self.token_program.key(),
