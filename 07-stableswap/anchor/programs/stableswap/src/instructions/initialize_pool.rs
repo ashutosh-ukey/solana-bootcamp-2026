@@ -194,6 +194,7 @@ pub fn initialize_pool_handler(
     // The vaults must be the canonical ATAs owned by the pool PDA.
     // If arbitrary token accounts were accepted here, a malicious caller could
     // substitute attacker-controlled accounts and divert pool funds.
+    // Ensures attackers can't steal someone else funds (front running?)
     let expected_vault_a =
         get_associated_token_address(&ctx.accounts.pool.key(), &ctx.accounts.token_mint_a.key());
     require!(

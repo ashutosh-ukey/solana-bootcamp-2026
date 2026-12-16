@@ -320,6 +320,7 @@ pub struct BurnTokens<'info> {
 
     /// The config account
     #[account(
+        // Seeds only contain a constant. This means there will only be one config account
         seeds = [b"config"],
         bump = config.bump
     )]

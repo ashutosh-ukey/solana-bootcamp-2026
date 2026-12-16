@@ -310,6 +310,8 @@ pub fn remove_liquidity_handler(
 
     // Withdrawals are always proportional across both pool assets.
     // This pool intentionally does not support single-sided LP exits.
+    // E.g. when redeeming LP tokens, I get a combined, proportional amount 
+    // of both USDC and USDT back.
     let withdraw_amounts =
         calculate_withdraw_amounts(&[reserve_a, reserve_b], lp_amount as u128, adjusted_supply)?;
     let amount_a = withdraw_amounts[0];

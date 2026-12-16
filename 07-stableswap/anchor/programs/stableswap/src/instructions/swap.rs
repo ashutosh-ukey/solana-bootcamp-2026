@@ -211,6 +211,7 @@ impl<'info> Swap<'info> {
         signer_seeds: &[&[&[u8]]],
     ) -> Result<()> {
         token::transfer(
+            // Using new_with_signer because signing with the PDA vault authority
             CpiContext::new_with_signer(
                 self.token_program.key(),
                 Transfer {
@@ -239,6 +240,9 @@ pub fn swap_handler<'info>(
     input_index: u8,
     output_index: u8,
 ) -> Result<()> {
+
+    // Remaining accounts allows validation of 
+    // accounts at runtime?
     // Handler for the swap instruction.
     //
     // REMAINING ACCOUNTS for a 2-token pool:
