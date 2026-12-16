@@ -4,7 +4,7 @@ An AI-powered fortune telling application demonstrating Solana cryptocurrency pa
 
 ## Features in This App
 
-- **AI Fortune Telling** - OpenAI-powered personalized fortune readings ($0.05)
+- **Fortune Telling** - Mock fortune readings, with a commented-out OpenAI call you can swap in (`app/api/devine/route.ts`)
 - **Tiered Content** - Multiple pricing levels for different content
 - **Direct Crypto Payments** - Pay with Solana via Coinbase Pay or crypto wallets
 - **No Authentication** - Access content immediately after payment
@@ -14,7 +14,7 @@ An AI-powered fortune telling application demonstrating Solana cryptocurrency pa
 ```bash
 pnpm install
 cp .env.example .env.local
-# Edit .env.local: Add your OpenAI API key and CDP client key
+# Edit .env.local: Add your CDP client key (an OpenAI key is only needed if you swap in the real AI call)
 pnpm dev
 ```
 
