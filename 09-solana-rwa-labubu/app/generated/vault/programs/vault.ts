@@ -20,7 +20,7 @@ import {
 } from "../instructions";
 
 export const VAULT_PROGRAM_ADDRESS =
-  "6RSKyunojsMYHZQWzeP6SPGXnmZwjHAcPcbEumk7Cw2g" as Address<"6RSKyunojsMYHZQWzeP6SPGXnmZwjHAcPcbEumk7Cw2g">;
+  "FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB" as Address<"FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB">;
 
 export enum VaultAccount {
   LabubuCollection,
@@ -95,7 +95,7 @@ export function identifyVaultInstruction(
 }
 
 export type ParsedVaultInstruction<
-  TProgram extends string = "6RSKyunojsMYHZQWzeP6SPGXnmZwjHAcPcbEumk7Cw2g",
+  TProgram extends string = "FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB",
 > =
   | ({
       instructionType: VaultInstruction.CreateLabubuMint;

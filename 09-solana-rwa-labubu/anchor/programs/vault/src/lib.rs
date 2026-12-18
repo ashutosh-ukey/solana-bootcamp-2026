@@ -8,7 +8,7 @@ use anchor_spl::{
 #[cfg(test)]
 mod tests;
 
-declare_id!("6RSKyunojsMYHZQWzeP6SPGXnmZwjHAcPcbEumk7Cw2g");
+declare_id!("FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB");
 
 const TOTAL_LABUBU_TYPES: usize = 11;
 const NORMAL_SUPPLY: u16 = 120;

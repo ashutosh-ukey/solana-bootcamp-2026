@@ -23,5 +23,5 @@ anchor-spl = "0.31.1"
 [dev-dependencies]
 # Builds OpenSSL from source for test deps (no system OpenSSL on this Mac).
 openssl = { version = "0.10", features = ["vendored"] }
-litesvm = "0.6.1"
-solana-sdk = "2.2"
+litesvm = "0.18.4"
+solana-sdk = "4.1.0"

@@ -1,11 +1,15 @@
 [toolchain]
+anchor_version = "0.31.1"
+# Anchor 0.31 switches the active Solana CLI to its own default (2.1.0) when
+# this is unset. 4.4.2 is needed to build and deploy SBPF v3 for devnet.
+solana_version = "4.4.2"
 
 [features]
 resolution = true
 skip-lint = false
 
 [programs.devnet]
-vault = "6RSKyunojsMYHZQWzeP6SPGXnmZwjHAcPcbEumk7Cw2g"
+vault = "FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB"
 
 [registry]
 url = "https://api.apr.dev"

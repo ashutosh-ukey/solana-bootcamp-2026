@@ -13,20 +13,22 @@ export function LabubuCard() {
   const { send, isSending } = useSendTransaction();
   const [txSignature, setTxSignature] = useState<string | null>(null);
 
+  // There are 11 mint accounts, one for each labubu type.
+  // Each mint is a PDA with seeds ["labubu_mint", id], created by
+  // `anchor run initialize` for program FJbEfoULNnCmWf6ZMeYXjFWZbCrjgv3CNx6ibtL4GpPB.
+  // These must be updated if the program is redeployed under a new ID.
   const MINT_ADRRESSES = [
-    "xU75nFnFbmktGubuXdoy14Eg8YT5D1XkMUC7K97ABMQ",
-    "7oD87fuM4wkiP2nrRCpEwG8GHczSuC64Lqzsoq27eHV3",
-    "FxuRVdYTfACd9d68zjSQUxN5qqB8FcgEZmf4aNu2umdg",
-
-    "422ewKXmBgoDv9BzEU82TPoWryxvMav9gpVPv9DpeZN8",
-    "G2qTj7kNEMgPSMbJ8GS19cLNU8ogKxQojFUE7ihVFrfU",
-    "6rGKN6oexWERQJrJFyfU5uTVxN9pswRKAcyry9o9RCYj",
-
-    "BwqNNaibmqEpGz6b8RseQcuXSEgQi2cgsjEhPwmqBjLv",
-    "C8AN1xqCTTvSaPjBvRMRQ8jkSczzZTXpTtv5Qx251Zbo",
-    "4Y4m9ky35ReZCZhJ1Frq5LWbykEjghYacCUPdCb3eG9p",
-    "7Tu4A7BtiGMQ9N1JxGucygxRf47GP3q3Bm7SUKZb3xfF",
-    "HLDQAYqyPBK7RKCUoePjd2mSapk5BGPgHGU5b7zeRKWP",
+    "6He3Ni4HwXbfLwezB39B7bt2yiaoa3mahS7y1LDSFXF7", // #1 Zone Out
+    "49SVqTKWLoEMt12oWQfYNdXMzqhKisRNACRpYpJ1dpAu", // #2 Ab Roller
+    "9Cf4HhfyUh7GBvBTqZhAWKsHR5xgtZvN2UVjmsJk3Tyk", // #3 Confident
+    "62iBt7rjTaYBF1W7kHJAkHvVTAJ2RSjnS1vYmh2B8mCB", // #4 Show Off
+    "JCvxHB4yukJ6pUCPwF6wEhSxnKmAMEQG9HTUbmMEzp5k", // #5 Stretch Out
+    "BRnde1sTLTnjhSmxmzio3qQ2D2Y4QWsJwbuqHdmtQLiU", // #6 Sweating
+    "752W7j8AsEpKJGc67xo3z38kQjQ12RjWP3tr1brn9AKJ", // #7 Sleeping
+    "6NZ7SoYBKhuTibjwSgc6qivW7ZHYtsYC9bjWsS26ujML", // #8 Little Bird
+    "3yWJPq8LjQkU7SrbMDU9gskKwASP832nQ5LRR9vxKv47", // #9 Americano
+    "8aR1eYTW9BHjnPM2sqjkDsfPnNqmT1dLioLHLTTJDFp7", // #10 Lay Down
+    "3Kna6NjfDvg7FooL7Fto35V6t9Hge3qxFQ9LL81j4eAs", // #11 Secret Edition
   ];
 
 
