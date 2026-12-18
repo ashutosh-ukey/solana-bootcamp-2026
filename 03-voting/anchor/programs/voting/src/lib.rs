@@ -6,6 +6,9 @@ declare_id!("DzSG9vpCQttfKoLAYxCJHnkKcU1LZN3arLw6vDJ8vk5k");
 pub mod voting {
     use super::*;
 
+    // Context is always the first argument in a function. You define a custom struct,
+    //  needed when a function creates derived accounts, which will outline which accounts are 
+    //  going to be needed and how to interact with them.
     pub fn initialize_poll(
         ctx: Context<InitializePoll>,
         _poll_id: u64,
@@ -33,6 +36,8 @@ pub mod voting {
 
     pub fn vote(ctx: Context<Vote>, _poll_id: u64, _candidate: String) -> Result<()> {
         let candidate_account = &mut ctx.accounts.candidate_account;
+
+        // Check current time falls withing bounds
         let current_time = Clock::get()?.unix_timestamp;
 
         if current_time > (ctx.accounts.poll_account.poll_voting_end as i64) {
@@ -49,21 +54,33 @@ pub mod voting {
     }
 }
 
+// "instruction(...)" specifies arguments we will be receiving from an instruction that we can
+//  reference within our struct.
 #[derive(Accounts)]
 #[instruction(poll_id: u64)]
 pub struct InitializePoll<'info> {
+    // First account in a Derive Accounts struct will always be the signer. This will may for the 
+    //  instruction's fees. The "mut" signals that an accounts state will change (all variables are immutable
+    //  by default). In this case, the signer account's balance will change.
     #[account(mut)]
     pub signer: Signer<'info>,
 
+    // We can define constraints on the account
     #[account(
         init_if_needed,
         payer = signer,
+
+        // 8 is the Anchor discriminator?
         space = 8 + PollAccount::INIT_SPACE,
+
+        // Seeds define how the PDA's address will be derived. Bump in a PDA just
+        //  ensures that the PDA falls outside the regular, private-key controlled accounts curve.
         seeds = [b"poll".as_ref(), poll_id.to_le_bytes().as_ref()],
         bump
     )]
     pub poll_account: Account<'info, PollAccount>,
 
+    // This will be the actual program needed to create accounts
     pub system_program: Program<'info, System>,
 }
 
@@ -124,6 +141,7 @@ pub struct CandidateAccount {
 #[account]
 #[derive(InitSpace)]
 pub struct PollAccount {
+    // All strings must have a max_length defined for 
     #[max_len(32)]
     pub poll_name: String,
     #[max_len(280)]
