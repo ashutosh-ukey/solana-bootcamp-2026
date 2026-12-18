@@ -67,7 +67,10 @@ export type Market = {
   creator: Address;
   /** Unique market ID (per creator) */
   marketId: bigint;
-  /** The prediction question */
+  /**
+   * Anchor will require specifying a maximum length for strings
+   * The prediction question
+   */
   question: string;
   /** Unix timestamp when betting closes and resolution can occur */
   resolutionTime: bigint;
@@ -88,7 +91,10 @@ export type MarketArgs = {
   creator: Address;
   /** Unique market ID (per creator) */
   marketId: number | bigint;
-  /** The prediction question */
+  /**
+   * Anchor will require specifying a maximum length for strings
+   * The prediction question
+   */
   question: string;
   /** Unix timestamp when betting closes and resolution can occur */
   resolutionTime: number | bigint;

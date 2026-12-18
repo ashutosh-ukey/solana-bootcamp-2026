@@ -1,3 +1,5 @@
+// This file contains application-level shared context; all React components
+//  of this application will access to this.
 import type { Metadata } from "next";
 import { Geist_Mono, Inter } from "next/font/google";
 import "./globals.css";

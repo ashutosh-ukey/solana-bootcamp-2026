@@ -21,7 +21,7 @@ import {
 } from "../instructions";
 
 export const PREDICTION_MARKET_PROGRAM_ADDRESS =
-  "33ijjeqroG7Syj3fqJn7oebG6iAwk1pGq5deBNYzkr1h" as Address<"33ijjeqroG7Syj3fqJn7oebG6iAwk1pGq5deBNYzkr1h">;
+  "2AbnKsjhfcgV1swWeKtHsF8ayhhwPy2XdLWCGCXwsdjV" as Address<"2AbnKsjhfcgV1swWeKtHsF8ayhhwPy2XdLWCGCXwsdjV">;
 
 export enum PredictionMarketAccount {
   Market,
@@ -120,7 +120,7 @@ export function identifyPredictionMarketInstruction(
 }
 
 export type ParsedPredictionMarketInstruction<
-  TProgram extends string = "33ijjeqroG7Syj3fqJn7oebG6iAwk1pGq5deBNYzkr1h",
+  TProgram extends string = "2AbnKsjhfcgV1swWeKtHsF8ayhhwPy2XdLWCGCXwsdjV",
 > =
   | ({
       instructionType: PredictionMarketInstruction.ClaimWinnings;

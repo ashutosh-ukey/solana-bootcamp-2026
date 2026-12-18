@@ -13,6 +13,7 @@ const client = createClient({
   commitment: "confirmed",
 });
 
+// Controls application refresh rate (polling)
 const queryConfig = {
   refreshInterval: 3000,
   dedupingInterval: 1000,

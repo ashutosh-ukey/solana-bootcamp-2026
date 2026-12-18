@@ -11,7 +11,7 @@ mod state;
 use errors::MarketError;
 use state::{Market, UserPosition, MAX_QUESTION_LEN};
 
-declare_id!("33ijjeqroG7Syj3fqJn7oebG6iAwk1pGq5deBNYzkr1h");
+declare_id!("2AbnKsjhfcgV1swWeKtHsF8ayhhwPy2XdLWCGCXwsdjV");
 
 #[program]
 pub mod prediction_market {
@@ -57,7 +57,8 @@ pub mod prediction_market {
             MarketError::BettingClosed
         );
 
-        // Transfer SOL from user to market PDA
+        // Transfer SOL from user to market PDA. Remember, this instruction will be called
+        //  from the betting user's account.
         transfer(
             CpiContext::new(
                 ctx.accounts.system_program.to_account_info(),

@@ -11,6 +11,7 @@ pub struct Market {
     pub creator: Pubkey,
     /// Unique market ID (per creator)
     pub market_id: u64,
+    /// Anchor will require specifying a maximum length for strings
     /// The prediction question
     #[max_len(MAX_QUESTION_LEN)]
     pub question: String,
@@ -28,6 +29,7 @@ pub struct Market {
     pub bump: u8,
 }
 
+/// Remeber, for InitSpace, Solana allocates account memory upfront
 /// User position in a specific market
 #[account]
 #[derive(InitSpace)]
